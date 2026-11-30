@@ -242,7 +242,7 @@ def train_one_epoch(model, loader, optimizer, criterion, device, pad_id, args, s
         n_seen += bsz
         total_loss += loss.item() * bsz
         total_ce += ce.item() * bsz
-        total_ponder += float(aux["ponder"]) * bsz
+        total_ponder += float(aux["ponder"].detach()) * bsz
         if args.log_every and step % args.log_every == 0:
             print(f"  epoch {epoch} step {step}/{len(loader)} loss={total_loss / n_seen:.4f} "
                   f"ce={total_ce / n_seen:.4f} ponder={total_ponder / n_seen:.3f}")

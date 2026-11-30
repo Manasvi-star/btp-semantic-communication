@@ -48,3 +48,7 @@ Thumbs.db
 *.egg-info/
 dist/
 build/
+# Phase 2 results are tracked
+!phase2_results/
+!phase2_results/*.csv
+!phase2_results/*.json
